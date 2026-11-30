@@ -8,7 +8,6 @@ import { FunctionEnumSuggestor } from "@/services/enum-suggestion.service";
 import { registerSaveExplorerTreeView } from "@/providers/save-explorer.provider";
 
 export async function activate(context: vscode.ExtensionContext) {
-    console.log("Activating MiliLua API Definitions...");
     registerSaveExplorerTreeView(context, "GLOBAL");
     registerSaveExplorerTreeView(context, "CN");
 
