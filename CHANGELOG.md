@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Custom variable typing support for Player Credentials
+
+### Changes
+- Updated definitions and documentation for Genshin Impact version 7.3.
+
 ## [3.7.2]
 
 ### Changed
