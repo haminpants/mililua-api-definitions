@@ -117,5 +117,7 @@ Snippets can be used to quickly insert commonly used blocks of code. An example 
 - Built-in utility module management.
     - Community-driven utility function contributions.
 
+*Feel free to [submit an issue on GitHub](https://github.com/haminpants/mililua-api-definitions/issues) if a missing feature is hindering development!*
+
 ## Special Thanks
 - Damien ([Miliastra Mechanics](https://www.youtube.com/@MiliastraMechanics)) for help with decoding Custom Variables.
