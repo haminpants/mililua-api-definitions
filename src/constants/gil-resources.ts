@@ -224,6 +224,8 @@ const VARIABLE_TYPE_ANNOTATIONS: Record<VariableType, string> = {
     [VariableType.VARIABLE_TYPE_STRUCTURE]: "table",
     [VariableType.VARIABLE_TYPE_STRUCTURE_LIST]: "table[]",
     [VariableType.VARIABLE_TYPE_DICTIONARY]: "table",
+    [VariableType.VARIABLE_TYPE_PLAYER_CREDENTIAL]: "PlayerCredential",
+    [VariableType.VARIABLE_TYPE_PLAYER_CREDENTIAL_LIST]: "PlayerCredential[]",
     [VariableType.UNRECOGNIZED]: "nil",
 } as const;
 

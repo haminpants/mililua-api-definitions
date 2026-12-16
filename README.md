@@ -4,7 +4,7 @@ MiliLua API Definitions is a VS Code extension that provides IntelliSense and ex
 See [Privacy and Additional Notes](#privacy-and-additional-notes) for info on how your data is handled by this extension.
 
 ## Features
-- Complete definitions for all types, fields, functions, globals, and enums.
+- Complete definitions for all types, fields, functions, globals, and enums for Genshin Impact version 7.3.
 - Additional aliases and classes to provide additional typing and IntelliSense:
     - `TweenTarget`, containing all tweenable Client Control fields.
     - `Vector3`, to represent the 3D Vector data type.
@@ -116,3 +116,8 @@ Snippets can be used to quickly insert commonly used blocks of code. An example 
 - Compatibility with Shared Creation Mode saves.
 - Built-in utility module management.
     - Community-driven utility function contributions.
+
+*Feel free to [submit an issue on GitHub](https://github.com/haminpants/mililua-api-definitions/issues) if a missing feature is hindering development!*
+
+## Special Thanks
+- Damien ([Miliastra Mechanics](https://www.youtube.com/@MiliastraMechanics)) for help with decoding Custom Variables.
