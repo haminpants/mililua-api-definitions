@@ -116,6 +116,7 @@ Snippets can be used to quickly insert commonly used blocks of code. An example 
 - Compatibility with Shared Creation Mode saves.
 - Built-in utility module management.
     - Community-driven utility function contributions.
+- CN extension & documentation localization?
 
 *Feel free to [submit an issue on GitHub](https://github.com/haminpants/mililua-api-definitions/issues) if a missing feature is hindering development!*
 
