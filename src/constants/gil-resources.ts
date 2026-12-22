@@ -12,9 +12,7 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
             const uiComponents = gilData.uiComponentBlock?.uiComponents ?? [];
 
             const clientControlNames = new Set<string>();
-            const templateIndexes = [
-                "---@alias ClientControlTemplateIndex"
-            ];
+            const templateIndexes = new Set<string>();
 
             uiComponents.forEach(component => {
                 const name = component.meta[0]?.nameWrapper?.name;
@@ -23,13 +21,15 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
 
                 if (name && typeIdentifier === UIComponentTypeIdentifier.UI_COMPONENT_TYPE_IDENTIFIER_CLIENT_CONTROL) {
                     clientControlNames.add(`---| "${name}"`);
-                    if (identifierBytes) { templateIndexes.push(`---| ${component.index} # ${name}`); }
+                    if (identifierBytes) { templateIndexes.add(`---| ${component.index} # ${name}`); }
                 }
             })
 
             return [
                 ...FILE_HEADER,
+                `---@alias ClientControlTemplateIndex`,
                 ...templateIndexes,
+                ``,
                 `---@alias ClientControlName`,
                 ...clientControlNames
             ].join("\n");
