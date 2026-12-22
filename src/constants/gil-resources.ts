@@ -12,9 +12,7 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
             const uiComponents = gilData.uiComponentBlock?.uiComponents ?? [];
 
             const clientControlNames = new Set<string>();
-            const templateIndexes = [
-                "---@alias ClientControlTemplateIndex"
-            ];
+            const templateIndexes = new Set<string>();
 
             uiComponents.forEach(component => {
                 const name = component.meta[0]?.nameWrapper?.name;
@@ -23,13 +21,15 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
 
                 if (name && typeIdentifier === UIComponentTypeIdentifier.UI_COMPONENT_TYPE_IDENTIFIER_CLIENT_CONTROL) {
                     clientControlNames.add(`---| "${name}"`);
-                    if (identifierBytes) { templateIndexes.push(`---| ${component.index} # ${name}`); }
+                    if (identifierBytes) { templateIndexes.add(`---| ${component.index} # ${name}`); }
                 }
             })
 
             return [
                 ...FILE_HEADER,
+                `---@alias ClientControlTemplateIndex`,
                 ...templateIndexes,
+                ``,
                 `---@alias ClientControlName`,
                 ...clientControlNames
             ].join("\n");
@@ -148,25 +148,26 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
         format: async (gilData, luaApiSearch) => {
             const signals = gilData.nodeGraphData?.signalContainer?.signals ?? [];
 
-            const signalNames = [
-                "---@alias SignalName"
-            ];
+            const signalNames = new Set<string>();
             const signalClasses: string[] = [];
 
             signals.forEach(signal => {
                 let i = 0;
-                signalNames.push(`---| "${signal.name}"`);
+                signalNames.add(`---| "${signal.name}"`);
                 signalClasses.push(
-                    `---@class ${signal.name}`,
+                    `---@class (exact) ${signal.name}`,
                     ...signal.parameters.flatMap(p => {
                         return `---@field [${++i}] ${resolveTypeAnnotation({ base: p.type })} # ${p.name}`;
-                    })
+                    }),
+                    ``
                 );
             });
 
             return [
                 ...FILE_HEADER,
+                `---@alias SignalName`,
                 ...signalNames,
+                ``,
                 ...signalClasses
             ].join("\n");
         }
@@ -180,10 +181,11 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
                 ...(gilData.nodeGraphData?.structureBlocks ?? []).flatMap(block => {
                     if (!block.structure) { return [] };
                     return [
-                        `---@class ${structureIdMappings[block.structure?.id]}`,
+                        `---@class (exact) ${structureIdMappings[block.structure?.id]}`,
                         ...block.structure.variables.map(variable => {
                             return `---@field ["${variable.name}"] ${resolveVariableDefinition(variable.typeDefinition, structureIdMappings)}`;
-                        })
+                        }),
+                        ``
                     ];
                 }) ?? []
             ].join("\n");

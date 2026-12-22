@@ -2,10 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Cleaned up Gil Resource formatting.
+- Enforce extracted class fields with `(exact)` tag for Signals and Structures.
+
 ## [3.7.4]
 
 ### Added
-- Custom variable typing support for Player Credentials
+- Custom variable typing support for Player Credentials.
 
 ### Changed
 - Updated definitions and documentation for Genshin Impact version 7.3.
