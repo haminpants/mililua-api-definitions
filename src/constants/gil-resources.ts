@@ -148,25 +148,26 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
         format: async (gilData, luaApiSearch) => {
             const signals = gilData.nodeGraphData?.signalContainer?.signals ?? [];
 
-            const signalNames = [
-                "---@alias SignalName"
-            ];
+            const signalNames = new Set<string>();
             const signalClasses: string[] = [];
 
             signals.forEach(signal => {
                 let i = 0;
-                signalNames.push(`---| "${signal.name}"`);
+                signalNames.add(`---| "${signal.name}"`);
                 signalClasses.push(
                     `---@class ${signal.name}`,
                     ...signal.parameters.flatMap(p => {
                         return `---@field [${++i}] ${resolveTypeAnnotation({ base: p.type })} # ${p.name}`;
-                    })
+                    }),
+                    ``
                 );
             });
 
             return [
                 ...FILE_HEADER,
+                `---@alias SignalName`,
                 ...signalNames,
+                ``,
                 ...signalClasses
             ].join("\n");
         }
