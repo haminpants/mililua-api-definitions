@@ -184,7 +184,8 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
                         `---@class ${structureIdMappings[block.structure?.id]}`,
                         ...block.structure.variables.map(variable => {
                             return `---@field ["${variable.name}"] ${resolveVariableDefinition(variable.typeDefinition, structureIdMappings)}`;
-                        })
+                        }),
+                        ``
                     ];
                 }) ?? []
             ].join("\n");
