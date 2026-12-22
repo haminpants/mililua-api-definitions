@@ -155,7 +155,7 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
                 let i = 0;
                 signalNames.add(`---| "${signal.name}"`);
                 signalClasses.push(
-                    `---@class ${signal.name}`,
+                    `---@class (exact) ${signal.name}`,
                     ...signal.parameters.flatMap(p => {
                         return `---@field [${++i}] ${resolveTypeAnnotation({ base: p.type })} # ${p.name}`;
                     }),
@@ -181,7 +181,7 @@ export const GIL_RESOURCES: Record<string, GilResourceExtractFormat> = {
                 ...(gilData.nodeGraphData?.structureBlocks ?? []).flatMap(block => {
                     if (!block.structure) { return [] };
                     return [
-                        `---@class ${structureIdMappings[block.structure?.id]}`,
+                        `---@class (exact) ${structureIdMappings[block.structure?.id]}`,
                         ...block.structure.variables.map(variable => {
                             return `---@field ["${variable.name}"] ${resolveVariableDefinition(variable.typeDefinition, structureIdMappings)}`;
                         }),
