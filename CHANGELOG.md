@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.7.5]
 
 ### Changed
 - Cleaned up Gil Resource formatting.
