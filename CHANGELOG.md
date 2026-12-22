@@ -2,10 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Cleaned up Gil Resource formatting.
+
 ## [3.7.4]
 
 ### Added
-- Custom variable typing support for Player Credentials
+- Custom variable typing support for Player Credentials.
 
 ### Changed
 - Updated definitions and documentation for Genshin Impact version 7.3.
